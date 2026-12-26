@@ -1,81 +1,66 @@
-from fastapi import FastAPI, UploadFile, File
-from fastapi.middleware.cors import CORSMiddleware
-from pathlib import Path
-from PIL import Image
 import io
+from threading import Lock
+
 import torch
-import torch.nn.functional as F
-from torchvision import transforms
-from efficientnet_pytorch import EfficientNet
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from PIL import Image, ImageOps, ImageStat
 
-app = FastAPI()
+from inference import load_research_model, preprocess, summarize, view_scores
 
-origins = [
-    "http://localhost:8080",
-    "http://127.0.0.1:8080",
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-]
-
+app = FastAPI(title="DermaGuard AI", description="Local dermoscopy research. Scores cannot diagnose or rule out cancer.")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,      # or ["*"] during development
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[
+        f"http://{host}:{port}"
+        for host in ("localhost", "127.0.0.1")
+        for port in (8080, 5173, 3000)
+    ],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
 )
 
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+MAX_BYTES = 10 * 1024 * 1024
+model = load_research_model()
+model_lock = Lock()
 
-CLASS_NAMES = ["AK","BCC","BKL","DF","MEL","NV","SCC","VASC"]
 
-# load model
-model = EfficientNet.from_pretrained("efficientnet-b4", num_classes=len(CLASS_NAMES))
-state = torch.load("skin_model.pt", map_location=device)
-model.load_state_dict(state)
-model.to(device)
-model.eval()
+@app.get("/health")
+def health():
+    """Report the loaded configuration without revealing file paths."""
+    count = len(model) if isinstance(model, torch.nn.ModuleList) else int(model is not None)
+    return {"ready": count > 0, "checkpoints": count}
 
-preprocess = transforms.Compose([
-    transforms.Resize((224, 224)),
-    transforms.ToTensor(),
-    transforms.Normalize(mean=[0.485,0.456,0.406],
-                         std =[0.229,0.224,0.225]),
-])
 
-def triage(score, label):
-    high_risk = ["MEL","BCC","SCC"]
-    if label in high_risk:
-        if score >= 0.85:
-            return "high", "Urgent referral to dermatologist within 2 weeks", "HIGH"
-        elif score >= 0.65:
-            return "moderate", "Refer to dermatologist within 4 weeks", "MEDIUM"
-    return "low", "Routine skin check / monitor as per guidelines", "LOW"
+def decode_image(data):
+    if len(data) > MAX_BYTES:
+        raise HTTPException(413, "Choose a file up to 10 MB.")
+    try:
+        with Image.open(io.BytesIO(data), formats=["JPEG", "PNG", "WEBP"]) as image:
+            if image.width * image.height > 20_000_000 or min(image.size) < 224:
+                raise HTTPException(422, "Use at least 224 pixels per side and at most 20 megapixels.")
+            if getattr(image, "is_animated", False) or "A" in image.getbands() or "transparency" in image.info:
+                raise HTTPException(422, "Use a single opaque image.")
+            image = ImageOps.exif_transpose(image).convert("RGB")
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise HTTPException(422, "Choose a readable JPEG, PNG or WebP.") from exc
+    # Reject nearly uniform frames. This cannot verify modality or whether skin is present.
+    if ImageStat.Stat(image.convert("L")).stddev[0] < 2:
+        raise HTTPException(422, "Image has too little detail.")
+    return image
+
 
 @app.post("/predict")
-async def predict(image: UploadFile = File(...)):
-    img_bytes = await image.read()
-    pil = Image.open(io.BytesIO(img_bytes)).convert("RGB")
-    x = preprocess(pil).unsqueeze(0).to(device)
-
-    with torch.no_grad():
-        logits = model(x)
-        probs = F.softmax(logits, dim=1)[0].cpu().numpy()
-
-    top_idx = int(probs.argmax())
-    top_score = float(probs[top_idx])
-    top_label = CLASS_NAMES[top_idx]
-    risk_level, recommendation, urgency = triage(top_score, top_label)
-
-    scores = {CLASS_NAMES[i]: float(probs[i]) for i in range(len(CLASS_NAMES))}
-
-    return {
-        "scores": scores,
-        "top_class": top_label,
-        "top_score": top_score,
-        "risk_level": risk_level,
-        "triage_recommendation": recommendation,
-        "urgency": urgency,
-    }
+def predict(image: UploadFile = File(...), image_kind: str = Form(...)):
+    if image_kind != "dermoscopy":
+        raise HTTPException(422, "Research requires a dermoscopic image.")
+    photo = decode_image(image.file.read(MAX_BYTES + 1))
+    if model is None:
+        raise HTTPException(503, "Install a compatible checkpoint and restart the API.")
+    with model_lock:
+        try:
+            views = view_scores(model, preprocess(photo).unsqueeze(0))[:, 0]
+            result = summarize(views)
+        except (ValueError, RuntimeError) as exc:
+            raise HTTPException(503, "Model output unavailable.") from exc
+    return result

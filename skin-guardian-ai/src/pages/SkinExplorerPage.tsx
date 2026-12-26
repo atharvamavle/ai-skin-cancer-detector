@@ -29,7 +29,7 @@ const lesions: LesionInfo[] = [
     layer: "Epidermis",
     description:
       "Melanoma develops in melanocytes at the basal layer of the epidermis. It's the most dangerous skin cancer due to its ability to metastasize.",
-    riskNotes: "Look for asymmetry, border irregularity, color variation, diameter >6mm, and evolution (ABCDE rule).",
+    riskNotes: "Look for asymmetry, border irregularity, color variation, and changes over time. Melanomas can be smaller than 6 mm.",
     markerY: 50,
     color: "#dc2626",
   },

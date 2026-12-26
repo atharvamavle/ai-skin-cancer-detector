@@ -16,7 +16,7 @@ export default function DisclaimerBox({ compact = false }: DisclaimerBoxProps) {
           {!compact && (
             <p className="text-xs text-muted-foreground mt-1">
               This tool is a prototype exploring AI-assisted skin lesion analysis. It cannot diagnose cancer.
-              Model evaluated on public datasets; real-world performance may differ.
+              A model score cannot rule out cancer.
               Always consult a qualified healthcare professional. If in doubt, see a dermatologist.
             </p>
           )}

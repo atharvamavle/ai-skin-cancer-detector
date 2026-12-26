@@ -1,0 +1,3 @@
+-r ../skin-guardian-api/requirements.txt
+scikit-learn==1.5.1
+albumentations==1.4.3

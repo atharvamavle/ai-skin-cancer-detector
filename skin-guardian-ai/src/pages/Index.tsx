@@ -1,19 +1,13 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Camera, Brain, Stethoscope, ShieldCheck, Globe, Zap, ArrowDown, ArrowRight } from "lucide-react";
+import { Camera, ClipboardList, Stethoscope, ArrowDown, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import DisclaimerBox from "@/components/DisclaimerBox";
 
 const steps = [
-  { icon: Camera, title: "Capture", desc: "Upload a close-up photo of the skin lesion or use your webcam.", color: "from-primary to-accent" },
-  { icon: Brain, title: "AI Analysis", desc: "Our advanced AI instantly scans your photo to detect and classify potential skin risks.", color: "from-accent to-[hsl(25,95%,55%)]" },
-  { icon: Stethoscope, title: "Discuss with Doctor", desc: "Review AI insights and consult a qualified dermatologist.", color: "from-[hsl(25,95%,55%)] to-primary" },
-];
-
-const features = [
-  { icon: ShieldCheck, title: "Early Detection", desc: "Catch potential issues early when treatment is most effective.", stat: "95%", statLabel: "Detection Rate" },
-  { icon: Globe, title: "Accessible Anywhere", desc: "Screen from your browser — no special hardware needed.", stat: "180+", statLabel: "Countries" },
-  { icon: Zap, title: "Real-time Analysis", desc: "Get instant AI-powered insights on skin lesion images.", stat: "<3s", statLabel: "Analysis Time" },
+  { icon: ClipboardList, title: "Record changes", desc: "Note where the spot is and when you first noticed it.", color: "from-primary to-accent" },
+  { icon: Camera, title: "Compare photos", desc: "Place two photos side by side and add the dates you took them.", color: "from-accent to-[hsl(25,95%,55%)]" },
+  { icon: Stethoscope, title: "Prepare for your visit", desc: "Bring your questions and observations to a dermatologist.", color: "from-[hsl(25,95%,55%)] to-primary" },
 ];
 
 const fadeUp = {
@@ -65,11 +59,8 @@ export default function Index() {
             </motion.span>
 
             <h1 className="font-display text-massive mb-8">
-              Real-time AI assistant{" "}
-              <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-                for skin lesion
-              </span>{" "}
-              screening.
+              Prepare for your{" "}
+              <span className="text-emerald-800">skin check</span>
             </h1>
 
             <motion.p
@@ -78,7 +69,7 @@ export default function Index() {
               transition={{ delay: 0.5, duration: 0.6 }}
               className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed"
             >
-              Check your skin health in seconds. Simply upload a photo or use your live camera, and our advanced AI will instantly highlight suspicious spots and assess your risk for three major skin cancers
+              Compare photos, describe changes and save a summary for your dermatologist. You can start with notes alone.
             </motion.p>
 
             <motion.div
@@ -89,7 +80,7 @@ export default function Index() {
             >
               <Link to="/scan">
                 <Button variant="hero" size="lg" className="text-base px-8 py-6 rounded-full shadow-glow">
-                  Start a Free Scan
+                  Prepare visit notes
                   <ArrowRight className="ml-1 h-5 w-5" />
                 </Button>
               </Link>
@@ -166,100 +157,6 @@ export default function Index() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Why it matters */}
-      <section className="py-24 relative">
-        <motion.div
-          animate={{ x: [0, 20, 0], y: [0, -10, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="gradient-blob gradient-blob-green w-[400px] h-[400px] top-0 right-0"
-        />
-
-        <div className="container relative z-10">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="text-center mb-16"
-          >
-            <motion.span variants={fadeUp} custom={0} className="text-sm font-semibold text-accent tracking-widest uppercase">
-              Impact
-            </motion.span>
-            <motion.h2 variants={fadeUp} custom={1} className="font-display text-4xl md:text-5xl font-bold mt-3">
-              Why It Matters
-            </motion.h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {features.map((f, i) => (
-              <motion.div
-                key={f.title}
-                custom={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                className="group rounded-2xl border bg-card p-8 shadow-card hover:shadow-elevated transition-shadow duration-300"
-              >
-                <div className="flex items-start justify-between mb-6">
-                  <f.icon className="h-8 w-8 text-primary" />
-                  <div className="text-right">
-                    <span className="font-display text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                      {f.stat}
-                    </span>
-                    <p className="text-xs text-muted-foreground mt-0.5">{f.statLabel}</p>
-                  </div>
-                </div>
-                <h3 className="font-display font-bold text-xl mb-2">{f.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{f.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-24">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative rounded-3xl gradient-hero p-12 md:p-20 text-center overflow-hidden"
-          >
-            <motion.div
-              animate={{ rotate: [0, 360] }}
-              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              className="absolute -top-20 -right-20 w-60 h-60 rounded-full border border-primary-foreground/20"
-            />
-            <motion.div
-              animate={{ rotate: [360, 0] }}
-              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-              className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full border border-primary-foreground/10"
-            />
-            
-            <div className="relative z-10">
-              <h2 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-4">
-                Ready to Screen?
-              </h2>
-              <p className="text-primary-foreground/80 text-lg mb-8 max-w-lg mx-auto">
-                Upload a photo and get AI-powered insights in seconds. Free, private, and instant.
-              </p>
-              <Link to="/scan">
-                <Button
-                  size="lg"
-                  className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 rounded-full px-10 py-6 text-base font-bold shadow-elevated"
-                >
-                  Start a Free Scan
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
         </div>
       </section>
 

@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Syne:wght@400;500;600;700;800&display=swap');
-
 @layer base {
   :root {
     --background: 40 30% 96%;
@@ -161,4 +159,9 @@
     font-weight: 800;
     text-transform: uppercase;
   }
+}
+
+@media print {
+  header, nav, footer, #root > div > .h-16 { display: none !important; }
+  body { background: white; }
 }

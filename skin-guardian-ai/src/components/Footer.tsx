@@ -14,13 +14,13 @@ export default function Footer() {
               <span className="font-display text-lg font-bold">DermaGuard AI</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              AI-assisted skin lesion screening prototype. Not a medical device.
+              Skin check notes and dermoscopy research.
             </p>
           </div>
           <div>
             <h4 className="font-display font-bold text-sm tracking-widest uppercase mb-4 text-foreground">Product</h4>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li><Link to="/scan" className="hover:text-primary transition-colors">Scan</Link></li>
+              <li><Link to="/scan" className="hover:text-primary transition-colors">Visit notes</Link></li>
               <li><Link to="/explorer" className="hover:text-primary transition-colors">3D Explorer</Link></li>
               <li><Link to="/nearby" className="hover:text-primary transition-colors">Nearby Care</Link></li>
             </ul>
@@ -34,8 +34,8 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-display font-bold text-sm tracking-widest uppercase mb-4 text-foreground">Contact</h4>
-            <p className="text-sm text-muted-foreground">contact@dermaguard.ai</p>
+            <h4 className="font-display font-bold text-sm tracking-widest uppercase mb-4 text-foreground">Research</h4>
+            <p className="text-sm text-muted-foreground"><Link className="underline" to="/about">Model limitations</Link></p>
             <p className="text-sm text-muted-foreground mt-1.5">Research Project</p>
           </div>
         </div>

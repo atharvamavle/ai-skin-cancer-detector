@@ -1,73 +1,22 @@
-# Welcome to your Lovable project
+# DermaGuard AI web app
 
-## Project info
+The React app provides visit notes, dated photo comparison, browser printing and an optional dermoscopy research panel. See the [project README](../README.md) for the screenshot, API contract, model requirements and evaluation.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+From this directory, with Node.js 22 and npm installed, run
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm ci
+npm run dev -- --strictPort
 ```
 
-**Edit a file directly in GitHub**
+Open [Visit notes](http://127.0.0.1:8080/scan). The app holds observations in memory until the page closes, reloads or unmounts. The research panel calls [the local API](../README.md#research-api) only after a file is chosen and consent is given.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Command | Purpose |
+|---|---|
+| `npm test` | Run Vitest and Testing Library tests |
+| `npm run test:watch` | Rerun tests while editing |
+| `npx tsc --noEmit -p tsconfig.app.json` | Check application types |
+| `npm run build` | Build static assets in `dist/` |
+| `npm run preview -- --host 127.0.0.1 --port 8080 --strictPort` | Serve the build after stopping the dev server |
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+For static hosting, configure browser routes such as `/scan` to serve `index.html`. The lab expects a loopback API on the browser's machine. Public hosting would require a separate deployment and privacy review.
