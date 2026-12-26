@@ -31,19 +31,7 @@ The [skin explorer](http://127.0.0.1:8080/explorer) illustrates skin layers. [Ne
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Browser["React · TypeScript · Vite"]
-        Notes["Visit notes and photos"] --> State["In-memory form"]
-        State --> Print["Browser print / PDF"]
-        Lab["Research lab"]
-        Search["Nearby care"]
-    end
-    Lab -->|"Opt-in dermoscopic file"| API["FastAPI on localhost"]
-    API --> Model["EfficientNet-B4 on CPU or CUDA"]
-    Model -->|"Scores and status"| Lab
-    Search -->|"City or postal code"| Maps["Google Maps"]
-```
+![Visit notes stay in the browser, research images go to the local API, and location searches open Google Maps.](docs/architecture.svg)
 
 **Data handling.** The form keeps notes and comparison photos in the browser. Only the separate research file picker submits an image to the local service. That file can include embedded metadata. Use de-identified research images you have permission to process. FastAPI can spool uploads to temporary storage. The application has no account system or database. Downloads, original files and print jobs are under the user's control.
 
@@ -123,16 +111,7 @@ Replace `example.jpg` with a permitted local image. On Windows use `curl.exe`. A
 }
 ```
 
-```mermaid
-flowchart TD
-    A["Validate and orient the image"] --> B["Resize to 224 × 224 and normalize RGB"]
-    B --> C["Original, horizontal flip, vertical flip, both flips"]
-    C --> D["Compute softmax for each model and view"]
-    D --> E["Average models within each view"]
-    E --> F{"Same leading class in all four views?"}
-    F -->|Yes| G["Consistent · show averaged scores"]
-    F -->|No| H["Inconclusive · hide scores in UI"]
-```
+![The lab compares four views and hides the ranking if the leading class changes.](docs/inference.svg)
 
 For `inconclusive`, the API returns the score map with `top_class` and `top_score` set to `null`. The UI suppresses the ranking. Scores are uncalibrated model outputs. Agreement across flips cannot establish correctness.
 

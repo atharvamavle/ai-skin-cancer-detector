@@ -2,20 +2,7 @@
 
 Run commands from the repository root with the [Python environment](../README.md#research-api) active. This guide describes the eight-epoch training run behind the [evaluation report](../docs/evaluation.md). The older `train_isic.py` script uses a different optimizer schedule and augmentation pipeline.
 
-```mermaid
-flowchart TD
-    A["ISIC 2019 class folders and CSVs"] --> B["Check labels, reject duplicate image IDs"]
-    B --> C["Group by known lesion ID"]
-    C --> D["20,439 training images"]
-    C --> E["4,892 validation images"]
-    D --> F["Fine-tune EfficientNet-B4 from ImageNet"]
-    F --> G["Score each epoch"]
-    E --> G
-    G --> H["Select best.pt"]
-    H --> I["Compare with original checkpoint"]
-    J["Separate ISIC test images and labels"] --> I
-    I --> K["Accuracy, cancer misses, false alarms and withheld results"]
-```
+![Training and validation use separate lesion groups. A separate test sample compares the three model configurations.](../docs/training.svg)
 
 ## 1. Prepare the environment
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 506" width="800" height="506" role="img">
+  <title>Grouped training and separate test evaluation</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#54716c"/></marker>
+  </defs>
+  <rect width="800" height="506" rx="16" fill="#f7faf9"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <rect x="22" y="24" width="354" height="76" rx="10" fill="#e1f5eb" stroke="#7fc6ad"/>
+    <text x="199" y="54" fill="#075a44" font-size="17" font-weight="700">ISIC 2019 training set</text>
+    <text x="199" y="78" fill="#344e50" font-size="15" font-weight="400">25,331 images, labels and metadata</text>
+    <rect x="424" y="24" width="354" height="76" rx="10" fill="#fff" stroke="#c5d7d3"/>
+    <text x="601" y="54" fill="#1d3735" font-size="17" font-weight="700">Verify and group</text>
+    <text x="601" y="78" fill="#344e50" font-size="15" font-weight="400">Check image IDs and group known lesions</text>
+    <path d="M376 62h44" stroke="#54716c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M601 100v26H199v23" stroke="#54716c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M601 126v23" stroke="#54716c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <rect x="22" y="153" width="354" height="76" rx="10" fill="#e1f5eb" stroke="#7fc6ad"/>
+    <text x="199" y="183" fill="#075a44" font-size="17" font-weight="700">20,439 training images</text>
+    <text x="199" y="207" fill="#344e50" font-size="15" font-weight="400">Fine-tune EfficientNet-B4 from ImageNet</text>
+    <rect x="424" y="153" width="354" height="76" rx="10" fill="#eaf1ff" stroke="#a3bde8"/>
+    <text x="601" y="183" fill="#193f7a" font-size="17" font-weight="700">4,892 validation images</text>
+    <text x="601" y="207" fill="#344e50" font-size="15" font-weight="400">Score each epoch on held-out groups</text>
+    <path d="M376 191h44" stroke="#54716c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M601 229v37" stroke="#54716c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <rect x="424" y="270" width="354" height="76" rx="10" fill="#eaf1ff" stroke="#a3bde8"/>
+    <text x="601" y="300" fill="#193f7a" font-size="17" font-weight="700">Select best.pt</text>
+    <text x="601" y="324" fill="#344e50" font-size="15" font-weight="400">Use the weighted validation score</text>
+    <rect x="22" y="270" width="354" height="76" rx="10" fill="#fff3da" stroke="#e3bf72"/>
+    <text x="199" y="300" fill="#764615" font-size="17" font-weight="700">Separate ISIC test sample</text>
+    <text x="199" y="324" fill="#344e50" font-size="15" font-weight="400">Check for overlap with the training set</text>
+    <path d="M199 346v37h201v20" stroke="#54716c" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M601 346v37H400" stroke="#54716c" stroke-width="2" fill="none"/>
+    <rect x="81" y="407" width="638" height="76" rx="10" fill="#e1f5eb" stroke="#7fc6ad"/>
+    <text x="400" y="437" fill="#075a44" font-size="17" font-weight="700">Compare original, retrained and combined models</text>
+    <text x="400" y="461" fill="#344e50" font-size="15" font-weight="400">Measure accuracy, missed cancers, false alarms and withheld results</text>
+  </g>
+</svg>
